@@ -199,7 +199,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
     let frame = 0;
     let previous = performance.now();
     let segment=0,visible=true;
-    const measure=()=>{const row=galleryRow.current;if(!row)return;const next=row.children.length>5?(row.children[5] as HTMLElement).offsetLeft-(row.children[0] as HTMLElement).offsetLeft:row.scrollWidth/3;if(segment>0&&next>0&&next!==segment){const ratio=next/segment;position.current*=ratio;velocity.current*=ratio;}segment=next;};
+    const measure=()=>{const row=galleryRow.current;if(!row)return;const next=row.children.length>5?(row.children[5] as HTMLElement).offsetLeft-(row.children[0] as HTMLElement).offsetLeft:row.scrollWidth/3;if(segment===0&&next>0){position.current=next+(row.children[0] as HTMLElement).offsetLeft-24;velocity.current=0;row.style.transform=`translate3d(${-position.current}px,0,0)`;}else if(segment>0&&next>0&&next!==segment){const ratio=next/segment;position.current*=ratio;velocity.current*=ratio;}segment=next;};
     measure();
     const resize=new ResizeObserver(measure);if(galleryRow.current){resize.observe(galleryRow.current);if(galleryRow.current.firstElementChild)resize.observe(galleryRow.current.firstElementChild);}
     const tick = (now: number) => {
@@ -229,7 +229,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
     return()=>{cancelAnimationFrame(frame);resize.disconnect();visibility.disconnect();};
   }, [view, active, trailPreview]);
 
-  useEffect(()=>{if(!trailPreview)return;const row=galleryRow.current;if(!row||row.children.length<6)return;const segment=(row.children[5] as HTMLElement).offsetLeft-(row.children[0] as HTMLElement).offsetLeft;position.current=segment;row.style.transform=`translate3d(${-segment}px,0,0)`;},[trailPreview]);
+  useEffect(()=>{if(!trailPreview)return;const row=galleryRow.current;if(!row||row.children.length<6)return;const segment=(row.children[5] as HTMLElement).offsetLeft-(row.children[0] as HTMLElement).offsetLeft;position.current=segment+(row.children[0] as HTMLElement).offsetLeft-24;row.style.transform=`translate3d(${-position.current}px,0,0)`;},[trailPreview]);
 
   const navigate = (next: View) => {
     writeLocation(null,next);
@@ -296,7 +296,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
           <div ref={gallery} className="gallery-viewport">
             <div ref={galleryRow} className="gallery-row loop-row">
               {[0, 1, 2].flatMap((loop) =>
-                [4,1,2,3,0].map(index => ({project:projects[index],index})).map(({project,index}) => (<Localized key={`${loop}-p-${index}`}><button
+                [2,3,0,4,1].map(index => ({project:projects[index],index})).map(({project,index}) => (<Localized key={`${loop}-p-${index}`}><button
                       className={`gallery-project home-composition-${index}`}
                       style={
                         {
