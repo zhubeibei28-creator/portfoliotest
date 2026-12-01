@@ -126,10 +126,10 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
     const restore=(initial=false)=>{
       const url=new URL(window.location.href);const slug=url.pathname.match(/^\/work\/([^/]+)\/?$/)?.[1]??url.searchParams.get('work')??(url.searchParams.get('preview')==='yan'?'roofbook':url.searchParams.get('preview'));
       const index=slug?workSlugs.indexOf(slug):-1;const nextView=url.searchParams.get('view');
-      setActive(index>=1?index:null);setView(index>=1?'home':(['lab','about','contact'].includes(nextView??'')?nextView as View:'home'));
+      setActive(index>=0?index:null);setView(index>=0?'home':(['lab','about','contact'].includes(nextView??'')?nextView as View:'home'));
       setLanguage(url.searchParams.get('lang')==='zh'||bilingualPreview?'zh':'en');setHovered(null);setPreviewSelection(null);setNavHidden(false);
       let seen=false;try{seen=sessionStorage.getItem('portfolio-intro-seen')==='yes';}catch{}
-      setTrailPreview(initial&&index<1&&!nextView&&(url.searchParams.get('intro')==='trail'||(!seen&&url.searchParams.get('intro')!=='off')));
+      setTrailPreview(initial&&index<0&&!nextView&&(url.searchParams.get('intro')==='trail'||(!seen&&url.searchParams.get('intro')!=='off')));
     };
     restore(true);const pop=()=>restore(false);window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);
   },[bilingualPreview,initialWorkSlug,initialLanguage]);
