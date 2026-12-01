@@ -200,3 +200,5 @@
  .split-detail .project-section-nav a[href="#sx-overview"]{display:none}
  .split-detail .split-detail-sidebar{overflow-y:auto;scrollbar-width:thin}
 }
+
+@media(width >1200px) and (aspect-ratio >4/3){.split-detail .celebration-project .ce-opening{display:none}.split-detail .celebration-project .project-overview{display:none}}

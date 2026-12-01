@@ -5,6 +5,7 @@ import Localized, {PortfolioLanguage} from './Localized';
 import { useEffect, useRef, useState } from 'react';
 import {useRouter} from 'next/navigation';
 import ShuxiaProject from './ShuxiaProject';
+import CelebrationProject from './CelebrationProject';
 import {previewText,type PreviewLanguage} from './preview-language';
 import './language-preview.css';
 import TrailIntro from './TrailIntro';
@@ -20,13 +21,13 @@ import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from 'lucide-react';
 const projects = [
   {
     id: '04',
-    title: 'ICEPACT',
-    type: "Brand Identity / Motion / Merchandise",
+    title: '喜光樂盛',
+    type: "Custom Typography / Graphic System / Print",
     year: '2026',
     crop: '0% 0%',
-    text: "A nonprofit brand raising awareness of global warming through glacier protection, developed as a group project.",
-    brief: "Develop a nonprofit brand that makes glacier protection and the effects of global warming more visible.",
-    role: "My contributions included visual development, merchandise design, concept film editing and design, writing, and selected spatial design elements for a proposed pop-up.",
+    text: "A contemporary wedding invitation system developed from Shanghai’s historical visual culture.",
+    brief: "Develop a contemporary wedding invitation system from historical visual references.",
+    role: "Visual research, custom typography, pattern development, illustration and printed applications.",
   },
   {
     id: '05',
@@ -90,7 +91,7 @@ const experiments = [
 ] as const;
 
 type View = 'home' | 'lab' | 'about' | 'contact';
-const workSlugs=['icepact','roofbook','shuxia','graft','pocklet'];
+const workSlugs=['celebration','roofbook','shuxia','graft','pocklet'];
 
 export default function Home({initialPreview=false,bilingualPreview=false,initialWorkSlug,initialLanguage}:{initialPreview?:boolean;bilingualPreview?:boolean;initialWorkSlug?:string;initialLanguage?:PreviewLanguage}={}) {
   const router=useRouter();
@@ -101,7 +102,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
   const [view, setView] = useState<View>('home');
   const [trailPreview,setTrailPreview]=useState(false);
   const [active, setActive] = useState<number | null>(initialWorkSlug?Math.max(0,workSlugs.indexOf(initialWorkSlug)):null);
-  const detailOrder=[2,3,4,1];
+  const detailOrder=[2,3,4,0,1];
   const nextDetail=detailOrder[(detailOrder.indexOf(active??2)+1)%detailOrder.length];
   const openNextDetail=()=>{setNavHidden(false);setHovered(null);openWork(nextDetail);};
   const [navHidden, setNavHidden] = useState(false);
@@ -310,10 +311,10 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
                         setHovered(null);
                         hoverPaused.current = false;
                       }}
-                      aria-disabled={!['述夏SHUXIA','GRÆFT','POCKLET','檐行记'].includes(project.title)}
-                      onClick={['述夏SHUXIA','GRÆFT','POCKLET','檐行记'].includes(project.title) ? () => {openWork(index);} : undefined}
+                      aria-disabled={!['述夏SHUXIA','GRÆFT','POCKLET','檐行记','喜光樂盛'].includes(project.title)}
+                      onClick={['述夏SHUXIA','GRÆFT','POCKLET','檐行记','喜光樂盛'].includes(project.title) ? () => {openWork(index);} : undefined}
                     >
-                      {project.title === 'ICEPACT' ? <HomeLoopVideo className="gallery-cover icepact-cover" /> : project.title === '述夏SHUXIA' ? <img className="gallery-cover shuxia-cover" src="/assets/shuxia/home-product-cover-v2.webp" alt="述夏SHUXIA" /> : project.title === '檐行记' ? <img className="gallery-cover roofbook-cover" src="/assets/roofbook-cover-two-spreads-v7.png" alt="檐行记" style={{objectFit:'cover',objectPosition:'50% 54%',width:'100%',height:'100%'}} /> : project.title === 'POCKLET' ? <img className="gallery-cover pocklet-cover" src="/assets/pocklet-cover.png" alt="POCKLET" /> : <img className="gallery-cover" src="/assets/graft/cover-promo-v2.webp" alt={project.title} style={{objectFit:'cover',objectPosition:'center',width:'100%',height:'100%'}} />}
+                      {project.title === '喜光樂盛' ? <img className="gallery-cover" src="/assets/celebration/handheld.webp" alt="喜光樂盛" style={{objectFit:'cover',objectPosition:'39% 50%',width:'100%',height:'100%'}} /> : project.title === '述夏SHUXIA' ? <img className="gallery-cover shuxia-cover" src="/assets/shuxia/home-product-cover-v2.webp" alt="述夏SHUXIA" /> : project.title === '檐行记' ? <img className="gallery-cover roofbook-cover" src="/assets/roofbook-cover-two-spreads-v7.png" alt="檐行记" style={{objectFit:'cover',objectPosition:'50% 54%',width:'100%',height:'100%'}} /> : project.title === 'POCKLET' ? <img className="gallery-cover pocklet-cover" src="/assets/pocklet-cover.png" alt="POCKLET" /> : <img className="gallery-cover" src="/assets/graft/cover-promo-v2.webp" alt={project.title} style={{objectFit:'cover',objectPosition:'center',width:'100%',height:'100%'}} />}
                       <span className="gallery-index">
                         {projects[index].id}
                       </span>
@@ -334,8 +335,8 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
         </section>}
         <section className="selected-grid">
           <header><h2>{t('Selected work')}</h2><span>2024—2026</span></header>
-          <div className="work-grid">{selectedWork.map(({ project, index }) => (<Localized key={project.id}><button aria-disabled={!trailPreview&&!['述夏SHUXIA','GRÆFT','POCKLET','檐行记'].includes(project.title)} onClick={()=>{if(trailPreview){browsePreview(Number(project.id)-1);}else if(['述夏SHUXIA','GRÆFT','POCKLET','檐行记'].includes(project.title)){openWork(index);}}}>
-              {project.title === 'ICEPACT' ? <HomeLoopVideo className="work-grid-image icepact-cover" /> : project.title === '述夏SHUXIA' ? <img className="work-grid-image shuxia-cover" src="/assets/shuxia/home-product-cover-v2.webp" alt="述夏SHUXIA" /> : project.title === '檐行记' ? <img className="work-grid-image roofbook-cover" src="/assets/roofbook-cover-two-spreads-v7.png" alt="檐行记" style={{objectFit:'cover',objectPosition:'50% 54%',width:'100%',height:'auto'}} /> : project.title === 'POCKLET' ? <img className="work-grid-image pocklet-cover" src="/assets/pocklet-cover.png" alt="POCKLET" /> : <img className="work-grid-image" src="/assets/graft/cover-promo-v2.webp" alt={project.title} style={{objectFit:'cover',objectPosition:'center',width:'100%',height:'auto'}} />}
+          <div className="work-grid">{selectedWork.map(({ project, index }) => (<Localized key={project.id}><button aria-disabled={!trailPreview&&!['述夏SHUXIA','GRÆFT','POCKLET','檐行记','喜光樂盛'].includes(project.title)} onClick={()=>{if(trailPreview){browsePreview(Number(project.id)-1);}else if(['述夏SHUXIA','GRÆFT','POCKLET','檐行记','喜光樂盛'].includes(project.title)){openWork(index);}}}>
+              {project.title === '喜光樂盛' ? <img className="work-grid-image" src="/assets/celebration/handheld.webp" alt="喜光樂盛" style={{objectFit:'cover',objectPosition:'39% 50%',width:'100%',height:'auto'}} /> : project.title === '述夏SHUXIA' ? <img className="work-grid-image shuxia-cover" src="/assets/shuxia/home-product-cover-v2.webp" alt="述夏SHUXIA" /> : project.title === '檐行记' ? <img className="work-grid-image roofbook-cover" src="/assets/roofbook-cover-two-spreads-v7.png" alt="檐行记" style={{objectFit:'cover',objectPosition:'50% 54%',width:'100%',height:'auto'}} /> : project.title === 'POCKLET' ? <img className="work-grid-image pocklet-cover" src="/assets/pocklet-cover.png" alt="POCKLET" /> : <img className="work-grid-image" src="/assets/graft/cover-promo-v2.webp" alt={project.title} style={{objectFit:'cover',objectPosition:'center',width:'100%',height:'auto'}} />}
               <span className="work-grid-caption"><b>{project.title}</b><span>{t(project.type)}</span></span>
             </button>
           </Localized>))}</div>
@@ -346,7 +347,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
 
       {view === 'home' && active !== null && (
         <SplitProjectGate onLanguageChange={changeLanguage} language={language} enabled={splitPreview} title={projects[active].title} type={projects[active].type} onBack={closeWork}>
-        {projects[active].title === '檐行记' ? <RoofbookProject onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : projects[active].title === '述夏SHUXIA' ? <ShuxiaProject language={language} onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : projects[active].title === 'GRÆFT' ? <GraftProject onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : projects[active].title === 'POCKLET' ? <PockletProject onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : <CaseStudy
+        {projects[active].title === '喜光樂盛' ? <CelebrationProject language={language} onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : projects[active].title === '檐行记' ? <RoofbookProject onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : projects[active].title === '述夏SHUXIA' ? <ShuxiaProject language={language} onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : projects[active].title === 'GRÆFT' ? <GraftProject onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : projects[active].title === 'POCKLET' ? <PockletProject onBack={closeWork} onNext={openNextDetail} nextTitle={projects[nextDetail].title} /> : <CaseStudy
           project={projects[active]}
           onBack={closeWork}
           onNext={openNextDetail}
