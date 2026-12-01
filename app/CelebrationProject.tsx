@@ -10,7 +10,7 @@ const families=[
  {file:'01_Xi_Joy',glyph:'喜',en:'Joy',zh:'人间有喜',phrase:'A world of joy',count:4,pattern:'01_Joy_Ceremonial_Interlock_Corrected_Portfolio',color:'#E30B42',reference:'architecture',objectEn:'Architecture / doorway',objectZh:'建筑 / 门面'},
  {file:'02_Guang_Light',glyph:'光',en:'Light',zh:'满室天光',phrase:'A room full of light',count:7,pattern:'02_Light_Pavilion_Lattice_Portfolio',color:'#E30B42',reference:'lamp',objectEn:'Everyday object / lamp',objectZh:'日常物件 / 台灯'},
  {file:'03_Le_Music',glyph:'樂',en:'Music & happiness',zh:'自有其樂',phrase:'Joy in its own way',count:8,pattern:'03_Music_Stereo_Weave_Portfolio',color:'#39221F',reference:'radio',objectEn:'Everyday object / radio',objectZh:'日常物件 / 收音机'},
- {file:'04_Sheng_Prosperity',glyph:'盛',en:'Abundance',zh:'此间正盛',phrase:'Here in full bloom',count:7,pattern:'04_Prosperity_Architectural_Interlock_Portfolio',color:'#39221F',reference:'vessel',objectEn:'Everyday object / enamel vessel',objectZh:'日常物件 / 搪瓷器皿'},
+ {file:'04_Sheng_Prosperity',glyph:'盛',en:'Abundance',zh:'此间正盛',phrase:'Here in full bloom',count:7,pattern:'04_Prosperity_Architectural_Interlock_Portfolio',color:'#39221F',reference:'vessel',objectEn:'Enamel vessel',objectZh:'日常物件 / 搪瓷器皿'},
 ];
 export default function CelebrationProject({language='en',onNext,nextTitle}:{language?:PreviewLanguage;onNext?:()=>void;nextTitle?:string;onBack:()=>void}){
  const root=useRef<HTMLElement>(null);const copy=(en:string,zh:string)=>language==='zh'?zh:en;
