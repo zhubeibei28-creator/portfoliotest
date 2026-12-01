@@ -14,3 +14,17 @@
 .celebration-project .ce-family-pattern .ce-visual{padding:0;overflow:hidden}
 .celebration-project .ce-family-pattern img{width:100%;height:100%;object-fit:cover;object-position:center}
 .celebration-project .ce-pattern-library img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center}
+
+/* Match each research photograph to its extracted icon on shared baselines. */
+.celebration-project .ce-reference-grid{gap:18px}
+.celebration-project .ce-reference-grid figure{display:block;min-height:0;padding:0;margin:0;background:transparent}
+.celebration-project .ce-reference-photo{aspect-ratio:3/4;overflow:hidden}
+.celebration-project .ce-reference-photo img{display:block;width:100%;height:100%;margin:0;object-fit:cover;object-position:center}
+.celebration-project .ce-reference-lamp img{object-position:54% center}
+.celebration-project .ce-reference-radio img{object-position:58% center}
+.celebration-project .ce-reference-icon{display:flex;align-items:center;justify-content:center;height:115px;margin-top:12px}
+.celebration-project .ce-reference-icon img{width:64px;height:76px;margin:0;object-fit:contain}
+.celebration-project .ce-reference-grid figcaption{display:flex;align-items:baseline;gap:10px;margin-top:12px;color:var(--ce-brown);font-size:12px;line-height:1.6}
+.celebration-project .ce-reference-grid figcaption span{font-size:23px}
+.ce-reference-credit{font-size:12px;line-height:1.7;color:#796961;margin:24px 0 0}
+@media(max-width:620px){.celebration-project .ce-reference-grid{gap:24px 12px}.celebration-project .ce-reference-icon{height:100px}}
