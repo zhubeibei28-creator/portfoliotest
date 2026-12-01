@@ -20,7 +20,7 @@ import { ArrowDownToLine, ArrowLeft, ArrowUpRight } from 'lucide-react';
 
 const projects = [
   {
-    id: '04',
+    id: '03',
     title: '喜光樂盛',
     type: "Custom Typography / Graphic System / Print",
     year: '2026',
@@ -60,7 +60,7 @@ const projects = [
     role: "I led the festival’s concept development and visual direction, designing the visual identity, spatial applications, and promotional materials.",
   },
   {
-    id: '03',
+    id: '04',
     title: 'POCKLET',
     type: "UX/UI / Experience Design",
     year: '2025',
@@ -102,7 +102,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
   const [view, setView] = useState<View>('home');
   const [trailPreview,setTrailPreview]=useState(false);
   const [active, setActive] = useState<number | null>(initialWorkSlug?Math.max(0,workSlugs.indexOf(initialWorkSlug)):null);
-  const detailOrder=[2,3,4,0,1];
+  const detailOrder=[2,3,0,4,1];
   const nextDetail=detailOrder[(detailOrder.indexOf(active??2)+1)%detailOrder.length];
   const openNextDetail=()=>{setNavHidden(false);setHovered(null);openWork(nextDetail);};
   const [navHidden, setNavHidden] = useState(false);
@@ -296,7 +296,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
           <div ref={gallery} className="gallery-viewport">
             <div ref={galleryRow} className="gallery-row loop-row">
               {[0, 1, 2].flatMap((loop) =>
-                projects.map((project, index) => (<Localized key={`${loop}-p-${index}`}><button
+                [4,1,2,3,0].map(index => ({project:projects[index],index})).map(({project,index}) => (<Localized key={`${loop}-p-${index}`}><button
                       className={`gallery-project home-composition-${index}`}
                       style={
                         {
