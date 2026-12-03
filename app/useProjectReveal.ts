@@ -30,15 +30,16 @@ export default function useProjectReveal(root:RefObject<HTMLElement|null>){
    if(el.tagName!=='IMG'&&!rect.height)continue;
    if(rect.height&&rect.top<viewportBottom)continue;
    el.classList.add('project-reveal');
-   if(el.tagName==='IMG'){
+   if(el.tagName==='IMG'||el.hasAttribute('data-reveal-sequence')){
     el.classList.add('project-reveal-image');
-    const peers=images.filter(other=>other!==el&&Math.abs(other.getBoundingClientRect().top-rect.top)<24&&other.getBoundingClientRect().left<rect.left);
+    const sequence=el.hasAttribute('data-reveal-sequence')?targets.filter(other=>other.hasAttribute('data-reveal-sequence')&&other.parentElement===el.parentElement):images;
+    const peers=sequence.filter(other=>other!==el&&Math.abs(other.getBoundingClientRect().top-rect.top)<24&&other.getBoundingClientRect().left<rect.left);
     el.style.setProperty('--reveal-delay',`${Math.min(peers.length,3)*110}ms`);
    }
    observer.observe(el);
   }
   const showAll=()=>{if(motion.matches){targets.forEach(el=>el.setAttribute('data-revealed','true'));observer.disconnect();}};
   motion.addEventListener('change',showAll);
-  return()=>{images.forEach(image=>image.removeEventListener('load',onImageLoad));observer.disconnect();motion.removeEventListener('change',showAll);targets.forEach(el=>{el.classList.remove('project-reveal','project-reveal-image');if(el.tagName==='IMG')el.style.removeProperty('--reveal-delay');el.removeAttribute('data-revealed');});};
+  return()=>{images.forEach(image=>image.removeEventListener('load',onImageLoad));observer.disconnect();motion.removeEventListener('change',showAll);targets.forEach(el=>{el.classList.remove('project-reveal','project-reveal-image');el.style.removeProperty('--reveal-delay');el.removeAttribute('data-revealed');});};
  },[root]);
 }
