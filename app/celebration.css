@@ -87,3 +87,7 @@
 .celebration-project .ce-companion-row img{width:52px;height:60px;object-fit:contain}
 .ce-companion-row figcaption{font-size:14px;color:#f9e6c6}
 @media(max-width:620px){.ce-companion-copy{grid-template-columns:1fr;gap:12px}.ce-companion-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+
+/* Balance section titles and keep their closing phrase together. */
+.celebration-project .ce-heading h2{max-width:20ch;text-wrap:balance}
+.celebration-project .ce-heading-tail{white-space:nowrap}
