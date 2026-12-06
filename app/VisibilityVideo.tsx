@@ -4,8 +4,11 @@ import Localized from './Localized';
 
 import { useEffect, useRef, useState } from 'react';
 
-export default function VisibilityVideo({src,poster,label,preferSound=false,controls=true}:{src:string;poster?:string;label:string;preferSound?:boolean;controls?:boolean}) {
+export default function VisibilityVideo({src,poster,label,preferSound=false,controls=true,lazy=false}:{lazy?:boolean;src:string;poster?:string;label:string;preferSound?:boolean;controls?:boolean}) {
   const ref=useRef<HTMLVideoElement>(null);
+  const [loaded,setLoaded]=useState(!lazy);
+  useEffect(()=>{if(!lazy)return;const video=ref.current;if(!video)return;const observer=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){setLoaded(true);observer.disconnect();}},{rootMargin:"300px"});observer.observe(video);return()=>observer.disconnect();},[lazy,src]);
+  useEffect(()=>{if(loaded&&lazy)ref.current?.load();},[loaded,lazy]);
   const visible=useRef(false);
   const sound=useRef(preferSound);
   const programmedMute=useRef<boolean|null>(null);
@@ -37,5 +40,5 @@ export default function VisibilityVideo({src,poster,label,preferSound=false,cont
     document.addEventListener('visibilitychange',onVisibility);
     return()=>{disposed=true;observer.disconnect();video.pause();document.removeEventListener('visibilitychange',onVisibility);};
   },[src]);
-  return <Localized><div className="gf-video-player"><video ref={ref} muted={!preferSound} loop playsInline controls={controls} preload="metadata" poster={poster} aria-label={label} onVolumeChange={()=>{const v=ref.current;if(!v)return;if(programmedMute.current===v.muted){programmedMute.current=null;return;}programmedMute.current=null;sound.current=!v.muted&&v.volume>0;sessionStorage.setItem(`video-sound:${src}`,sound.current?'on':'off');setSoundBlocked(false);}}><source src={src} type="video/mp4"/></video>{soundBlocked&&<button className="gf-enable-sound" onClick={()=>{const v=ref.current;if(v){sound.current=true;sessionStorage.setItem(`video-sound:${src}`,'on');v.muted=false;void v.play();setSoundBlocked(false);}}}>开启声音 / Enable sound</button>}</div></Localized>;
+  return <Localized><div className="gf-video-player"><video ref={ref} muted={!preferSound} loop playsInline controls={controls} preload={lazy?"none":"metadata"} poster={poster} aria-label={label} onVolumeChange={()=>{const v=ref.current;if(!v)return;if(programmedMute.current===v.muted){programmedMute.current=null;return;}programmedMute.current=null;sound.current=!v.muted&&v.volume>0;sessionStorage.setItem(`video-sound:${src}`,sound.current?'on':'off');setSoundBlocked(false);}}><source src={loaded?src:undefined} type="video/mp4"/></video>{soundBlocked&&<button className="gf-enable-sound" onClick={()=>{const v=ref.current;if(v){sound.current=true;sessionStorage.setItem(`video-sound:${src}`,'on');v.muted=false;void v.play();setSoundBlocked(false);}}}>开启声音 / Enable sound</button>}</div></Localized>;
 }

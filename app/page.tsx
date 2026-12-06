@@ -9,6 +9,8 @@ import CelebrationProject from './CelebrationProject';
 import {previewText,type PreviewLanguage} from './preview-language';
 import './language-preview.css';
 import TrailIntro from './TrailIntro';
+// Temporarily disabled for launch; keep the opening available for a future release.
+const OPENING_ANIMATION_ENABLED=false;
 import SplitProject from './SplitProject';
 import ProjectStage from './ProjectStage';
 import type {PreviewArt,PreviewSelection} from './preview-work';
@@ -129,7 +131,7 @@ export default function Home({initialPreview=false,bilingualPreview=false,initia
       setActive(index>=0?index:null);setView(index>=0?'home':(['lab','about','contact'].includes(nextView??'')?nextView as View:'home'));
       setLanguage(url.searchParams.get('lang')==='zh'||bilingualPreview?'zh':'en');setHovered(null);setPreviewSelection(null);setNavHidden(false);
       let seen=false;try{seen=sessionStorage.getItem('portfolio-intro-seen')==='yes';}catch{}
-      setTrailPreview(initial&&index<0&&!nextView&&(url.searchParams.get('intro')==='trail'||(!seen&&url.searchParams.get('intro')!=='off')));
+      setTrailPreview(OPENING_ANIMATION_ENABLED&&initial&&index<0&&!nextView&&(url.searchParams.get('intro')==='trail'||(!seen&&url.searchParams.get('intro')!=='off')));
     };
     restore(true);const pop=()=>restore(false);window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);
   },[bilingualPreview,initialWorkSlug,initialLanguage]);

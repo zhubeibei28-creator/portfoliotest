@@ -7,7 +7,7 @@ export const chineseCopy:Record<string,string>={
 'Custom typography':'定制字体',
 'Pattern & illustration':'纹样与插画',
 'Print applications':'印刷应用',
-'A contemporary wedding invitation system inspired by Shanghai’s historical visual culture. Custom Chinese characters become a shared vocabulary for modular patterns, illustration and printed objects.':'一套从上海历史视觉文化中生长的当代婚礼邀请系统。定制汉字成为模块纹样、插画与纸品共享的图形语言。',
+'What if Shanghai’s Golden Age had never ended? An imagined contemporary wedding explores how its prosperity, cultural vibrancy and visual richness might continue into the present through typography, illustration, patterns and celebratory objects.':'如果上海的黄金时代从未落幕？一场想象中的当代婚礼，通过字体、插画、纹样与庆祝之物，探索那个时代的繁荣、文化活力与视觉丰盛如何延续至今。',
 
 'RAIN / CHARACTER INSPIRATION':'雨天 / 角色灵感',
 'Umbrellas, rain-soaked grass, and droplets resting on leaves shaped the mascot world. The central character holds a leaf; the figure on the left is a tree carrying raindrops, while the one on the right is a fishbowl filled with water. Rainy days also become part of the two characters’ shared stories.':'雨伞、雨后的草地，以及停在叶片上的水滴，成为角色设计的灵感。主角手持叶子；左侧是挂着雨滴的树，右侧则是盛满水的鱼缸。雨天也串起了其中两位角色的故事。',
