@@ -24,7 +24,7 @@ const projects = [
   {
     id: '03',
     title: '喜光樂盛',
-    type: "Custom Typography / Graphic System / Print",
+    type: "Visual Identity / Packaging / Merchandise",
     year: '2026',
     crop: '0% 0%',
     text: "A contemporary wedding invitation system developed from Shanghai’s historical visual culture.",

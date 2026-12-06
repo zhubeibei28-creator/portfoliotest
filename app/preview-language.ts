@@ -1,6 +1,10 @@
 import extendedChineseCopy from './chinese-copy.json';
 export type PreviewLanguage = 'en' | 'zh';
 export const chineseCopy:Record<string,string>={
+'Visual Identity / Packaging / Merchandise':'视觉识别 / 包装 / 周边设计',
+'Conceptual wedding design':'婚礼概念设计',
+'Typography & pattern development':'字体与纹样发展',
+'Packaging & merchandise':'包装与周边设计',
 'Custom Typography / Graphic System / Print':'定制字体 / 图形系统 / 印刷设计',
 'Wedding invitation system':'婚礼邀请系统',
 'Visual research':'视觉研究',
